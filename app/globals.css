@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Shoghla brand palette */
+    --background: 0 0% 100%;
+    --foreground: 215 35% 18%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 35% 18%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 35% 18%;
+
+    /* Primary blue #2878C8 */
+    --primary: 210 68% 47%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Dark blue #123B70 */
+    --primary-dark: 214 72% 26%;
+
+    /* Light blue #EAF3FC */
+    --accent: 210 74% 95%;
+    --accent-foreground: 214 72% 26%;
+
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 214 50% 30%;
+
+    --muted: 215 25% 95%;
+    --muted-foreground: 215 16% 47%;
+
+    --destructive: 0 78% 52%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 60% 40%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --border: 214 30% 90%;
+    --input: 214 30% 88%;
+    --ring: 210 68% 47%;
+
+    --radius: 0.625rem;
+
+    --chart-1: 210 68% 47%;
+    --chart-2: 214 72% 26%;
+    --chart-3: 142 60% 40%;
+    --chart-4: 38 92% 50%;
+    --chart-5: 0 78% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "kern";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .container-shoghla {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.4);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.6);
+}
+/* تحسين حجم الخط في كامل الموقع */
+html {
+  font-size: 17px;
+}
+
+body {
+  line-height: 1.7;
+}
+html {
+  font-size: 21px;
+}
