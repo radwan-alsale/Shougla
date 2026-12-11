@@ -32,6 +32,10 @@ const PROFESSIONAL_LINKS: NavLink[] = [
   { href: '/my-offers', label: 'عروضي' },
   { href: '/profile', label: 'ملفي المهني' },
 ];
+const ADMIN_LINKS: NavLink[] = [
+  { href: '/admin', label: 'لوحة التحكم' },
+  { href: '/admin/users', label: 'إدارة المستخدمين' },
+];
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -40,7 +44,9 @@ export function SiteHeader() {
   const { user, profile, signOut } = useAuth();
 
   const links =
-    profile?.role === 'customer'
+  user?.app_metadata?.role === 'admin'
+    ? ADMIN_LINKS
+    : profile?.role === 'customer'
       ? CUSTOMER_LINKS
       : profile?.role === 'professional'
         ? PROFESSIONAL_LINKS

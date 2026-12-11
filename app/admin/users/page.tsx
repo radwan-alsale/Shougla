@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase/client';
 import { AuthGuard } from '@/components/site/auth-guard';
 
@@ -18,65 +18,189 @@ export default function AdminUsersPage() {
   const [users, setUsers] = useState<UserProfile[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [message, setMessage] = useState('');
+  const [adminId, setAdminId] = useState('');
+  const [busyId, setBusyId] = useState('');
 
-  useEffect(() => {
-    async function loadUsers() {
-      const { data: { user } } = await supabase.auth.getUser();
+  const loadUsers = useCallback(async () => {
+    setLoading(true);
+    setError('');
 
-      if (!user) {
-        setError('يرجى تسجيل الدخول');
-        setLoading(false);
-        return;
-      }
+    const { data: { user }, error: authError } =
+      await supabase.auth.getUser();
 
-      const { data: profile } = await supabase
-        .from('profiles')
-        .select('role')
-        .eq('id', user.id)
-        .single();
-
-      if (profile?.role !== 'admin') {
-        setError('هذه الصفحة للمدير فقط');
-        setLoading(false);
-        return;
-      }
-
-      const { data, error } = await supabase
-        .from('profiles')
-        .select('id, full_name, phone, role, is_active, created_at')
-        .order('created_at', { ascending: false });
-
-      if (error) {
-        setError('تعذر تحميل المستخدمين');
-      } else {
-        setUsers(data ?? []);
-      }
-
+    if (authError || !user) {
+      setError('يرجى تسجيل الدخول');
       setLoading(false);
+      return;
     }
 
-    loadUsers();
+    if (user.app_metadata?.role !== 'admin') {
+      setError('هذه الصفحة للمدير فقط');
+      setLoading(false);
+      return;
+    }
+
+    setAdminId(user.id);
+
+    const { data, error: loadError } = await supabase
+      .from('profiles')
+      .select('id, full_name, phone, role, is_active, created_at')
+      .order('created_at', { ascending: false });
+
+    if (loadError) {
+      setError('تعذر تحميل المستخدمين');
+    } else {
+      setUsers(data ?? []);
+    }
+
+    setLoading(false);
   }, []);
+
+  useEffect(() => {
+    loadUsers();
+  }, [loadUsers]);
+
+  async function updateUser(
+    userId: string,
+    changes: { role?: string; is_active?: boolean }
+  ) {
+    setBusyId(userId);
+    setError('');
+    setMessage('');
+
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+
+if (!session) {
+  setMessage('انتهت جلسة الدخول، سجل دخولك من جديد');
+  return;
+}
+      const response = await fetch('/api/admin/users', {
+        method: 'PATCH',
+        headers: {
+  'Content-Type': 'application/json',
+  'Authorization': `Bearer ${session.access_token}`,
+},
+        body: JSON.stringify({
+          userId,
+          ...changes,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || 'تعذر تعديل الحساب');
+      }
+
+      setMessage('تم تحديث الحساب بنجاح');
+      await loadUsers();
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'حدث خطأ أثناء تعديل الحساب'
+      );
+    } finally {
+      setBusyId('');
+    }
+  }
 
   return (
     <AuthGuard>
-      <main dir="rtl" className="container-shoghla min-h-screen py-12">
-        <h1 className="mb-6 text-3xl font-bold">إدارة المستخدمين</h1>
+      <main
+        dir="rtl"
+        className="container-shoghla min-h-screen py-12"
+      >
+        <h1 className="mb-6 text-3xl font-bold">
+          إدارة المستخدمين
+        </h1>
 
         {loading && <p>جارٍ تحميل المستخدمين...</p>}
 
-        {error && <p className="text-red-600">{error}</p>}
+        {error && (
+          <p className="mb-4 text-red-600">{error}</p>
+        )}
+
+        {message && (
+          <p className="mb-4 text-green-700">{message}</p>
+        )}
 
         {!loading && !error && (
-          <div className="space-y-3">
-            <p>عدد الحسابات: {users.length}</p>
+          <div className="space-y-4">
+            <p className="font-bold">
+              عدد الحسابات: {users.length}
+            </p>
 
             {users.map((item) => (
-              <div key={item.id} className="rounded-xl border bg-white p-4">
-                <p className="font-bold">{item.full_name || 'بدون اسم'}</p>
-                <p>الهاتف: {item.phone || 'غير مسجل'}</p>
-                <p>نوع الحساب: {item.role}</p>
-                <p>الحالة: {item.is_active ? 'نشط' : 'موقوف'}</p>
+              <div
+                key={item.id}
+                className="rounded-xl border bg-white p-4 shadow-sm space-y-3"
+              >
+                <p className="font-bold">
+                  {item.full_name || 'بدون اسم'}
+                </p>
+
+                <p>
+                  الهاتف: {item.phone || 'غير مسجل'}
+                </p>
+
+                <p>
+                  نوع الحساب:{' '}
+                  {item.role === 'professional'
+                    ? 'معلم'
+                    : item.role === 'customer'
+                    ? 'زبون'
+                    : item.role}
+                </p>
+
+                <p>
+                  الحالة: {item.is_active ? 'نشط' : 'موقوف'}
+                </p>
+
+                {item.id !== adminId && (
+                  <div className="flex flex-wrap gap-2 pt-2">
+                    <button
+                      type="button"
+                      disabled={busyId === item.id}
+                      onClick={() =>
+                        updateUser(item.id, {
+                          role:
+                            item.role === 'professional'
+                              ? 'customer'
+                              : 'professional',
+                        })
+                      }
+                      className="rounded-lg bg-blue-600 px-4 py-2 text-white disabled:opacity-50"
+                    >
+                      {busyId === item.id
+                        ? 'جارٍ التحديث...'
+                        : item.role === 'professional'
+                        ? 'تحويل إلى زبون'
+                        : 'تحويل إلى معلم'}
+                    </button>
+
+                    <button
+                      type="button"
+                      disabled={busyId === item.id}
+                      onClick={() =>
+                        updateUser(item.id, {
+                          is_active: !item.is_active,
+                        })
+                      }
+                      className={`rounded-lg px-4 py-2 text-white disabled:opacity-50 ${
+                        item.is_active
+                          ? 'bg-red-600'
+                          : 'bg-green-600'
+                      }`}
+                    >
+                      {item.is_active
+                        ? 'إيقاف الحساب'
+                        : 'تفعيل الحساب'}
+                    </button>
+                  </div>
+                )}
               </div>
             ))}
           </div>

@@ -28,18 +28,34 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [loading, setLoading] = useState(true);
 
-  const loadProfile = useCallback(async (userId: string | null) => {
-    if (!userId) {
-      setProfile(null);
-      return;
-    }
-    const { data, error } = await supabase
-      .from('profiles')
-      .select('*')
-      .eq('id', userId)
-      .maybeSingle();
-    setProfile(error ? null : ((data as Profile | null) ?? null));
-  }, []);
+  
+const loadProfile = useCallback(async (userId: string | null) => {
+  if (!userId) {
+    setProfile(null);
+    return;
+  }
+
+  const { data, error } = await supabase
+    .from('profiles')
+    .select('*')
+    .eq('id', userId)
+    .maybeSingle();
+
+  if (error || !data) {
+    setProfile(null);
+    return;
+  }
+
+  if (data.is_active === false) {
+    await supabase.auth.signOut();
+    setUser(null);
+    setProfile(null);
+    return;
+  }
+
+  setProfile(data as Profile);
+}, []);
+
 
   useEffect(() => {
     let active = true;

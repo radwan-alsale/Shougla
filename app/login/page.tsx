@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { Suspense, useState, type FormEvent } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Loader2, LogIn } from 'lucide-react';
+import { Loader2, LogIn, Eye, EyeOff } from 'lucide-react';
 import { SiteHeader } from '@/components/site/site-header';
 import { SiteFooter } from '@/components/site/site-footer';
 import { Field, ErrorNotice, fieldClass } from '@/components/site/form-kit';
@@ -17,6 +17,7 @@ function LoginForm() {
   const searchParams = useSearchParams();
   const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -44,10 +45,17 @@ const { data, error: signInError } = await supabase.auth.signInWithPassword({
       return;
     }
     const { data: profile } = await supabase
-      .from('profiles')
-      .select('role')
-      .eq('id', data.user.id)
-      .maybeSingle();
+  .from('profiles')
+  .select('role, is_active')
+  .eq('id', data.user.id)
+  .maybeSingle();
+
+if (profile?.is_active === false) {
+  await supabase.auth.signOut();
+  setError('تم إيقاف حسابك. تواصل مع الدعم لإعادة تفعيل حسابك.');
+  setSubmitting(false);
+  return;
+}
     const destination =
       safeNext ?? (profile?.role === 'professional' ? '/available-requests' : '/my-requests');
     router.replace(destination);
@@ -79,17 +87,27 @@ const { data, error: signInError } = await supabase.auth.signInWithPassword({
           />
         </Field>
         <Field label="كلمة المرور" htmlFor="password">
-          <input
-            id="password"
-            type="password"
-            dir="ltr"
-            autoComplete="current-password"
-            required
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className={fieldClass}
-          />
-        </Field>
+  <div className="relative">
+    <input
+      id="password"
+      type={showPassword ? 'text' : 'password'}
+      dir="ltr"
+      autoComplete="current-password"
+      required
+      value={password}
+      onChange={(e) => setPassword(e.target.value)}
+      className={`${fieldClass} pl-12`}
+    />
+    <button
+      type="button"
+      onClick={() => setShowPassword(!showPassword)}
+      className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-blue-600"
+      aria-label={showPassword ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور'}
+    >
+      {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+    </button>
+  </div>
+</Field>
         <a
   href="https://wa.me/963945590355"
   target="_blank"

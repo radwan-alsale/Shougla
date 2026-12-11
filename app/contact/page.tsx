@@ -3,7 +3,7 @@ import { Mail } from 'lucide-react';
 import { SiteHeader } from '@/components/site/site-header';
 import { SiteFooter } from '@/components/site/site-footer';
 import { WhatsAppLink } from '@/components/site/whatsapp-link';
-import { PLATFORM_PHONE_DISPLAY, PLATFORM_WHATSAPP_URL } from '@/lib/platform';
+import { PLATFORM_WHATSAPP_URL } from '@/lib/platform';
 
 export default function ContactPage() {
   return (
@@ -20,9 +20,7 @@ export default function ContactPage() {
             <WhatsAppLink href={PLATFORM_WHATSAPP_URL} className="w-full sm:w-auto">
               تواصل عبر واتساب
             </WhatsAppLink>
-            <p dir="ltr" className="text-sm font-semibold text-primary-dark">
-              {PLATFORM_PHONE_DISPLAY}
-            </p>
+            
           </div>
 
           <div className="mt-10 flex items-center justify-center gap-2 border-t border-border/60 pt-6 text-sm text-muted-foreground">

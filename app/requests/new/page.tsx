@@ -255,16 +255,30 @@ function NewRequestForm() {
               ))}
             </select>
           </Field>
-          <Field label="الموعد المفضل (اختياري)" htmlFor="date">
-            <input
-              id="date"
-              type="date"
-              value={preferredDate}
-              min={new Date().toISOString().slice(0, 10)}
-              onChange={(e) => setPreferredDate(e.target.value)}
-              className={fieldClass}
-            />
-          </Field>
+         <Field label="الموعد المفضل (اختياري)" htmlFor="date">
+  <input
+    id="date"
+    type="text"
+    placeholder="يوم/شهر/سنة"
+    value={
+      preferredDate
+        ? preferredDate.split("-").reverse().join("/")
+        : ""
+    }
+    onChange={(e) => {
+      const value = e.target.value;
+      const match = value.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+
+      if (match) {
+        setPreferredDate(`${match[3]}-${match[2]}-${match[1]}`);
+      } else if (value === "") {
+        setPreferredDate("");
+      }
+    }}
+    className={fieldClass}
+    style={{ direction: "ltr", textAlign: "left", unicodeBidi: "isolate" }}
+  />
+</Field>
         </div>
 
         <div className="space-y-3">
