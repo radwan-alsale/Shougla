@@ -258,7 +258,7 @@ function NewRequestForm() {
          <Field label="الموعد المفضل (اختياري)" htmlFor="date">
   <input
     id="date"
-    type="text"
+    type="date"
     placeholder="يوم/شهر/سنة"
     value={
       preferredDate
