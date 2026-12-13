@@ -23,7 +23,7 @@ function LoginForm() {
 
   const nextPath = searchParams.get('next');
   const safeNext = nextPath && nextPath.startsWith('/') && !nextPath.startsWith('//') ? nextPath : null;
-
+  const recoveryMessage = `مرحباً، أريد استعادة كلمة المرور في منصة شغلة. رقم هاتفي المسجل: ${phone.trim() || 'لم أدخل الرقم بعد'}`;
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setError(null);
@@ -109,7 +109,7 @@ if (profile?.is_active === false) {
   </div>
 </Field>
         <a
-  href="https://wa.me/963945590355"
+  href={`https://wa.me/963945590355?text=${encodeURIComponent(recoveryMessage)}`}
   target="_blank"
   rel="noopener noreferrer"
   className="block text-sm text-blue-600 hover:underline text-left"
