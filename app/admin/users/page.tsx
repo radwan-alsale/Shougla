@@ -21,6 +21,9 @@ export default function AdminUsersPage() {
   const [message, setMessage] = useState('');
   const [adminId, setAdminId] = useState('');
   const [busyId, setBusyId] = useState('');
+  const [resetBusyId, setResetBusyId] = useState('');
+  const [resetLink, setResetLink] = useState('');
+  const [resetLinkUserId, setResetLinkUserId] = useState('');
 
   const loadUsers = useCallback(async () => {
     setLoading(true);
@@ -72,16 +75,17 @@ export default function AdminUsersPage() {
     try {
       const { data: { session } } = await supabase.auth.getSession();
 
-if (!session) {
-  setMessage('انتهت جلسة الدخول، سجل دخولك من جديد');
-  return;
-}
+      if (!session) {
+        setMessage('انتهت جلسة الدخول، سجل دخولك من جديد');
+        return;
+      }
+
       const response = await fetch('/api/admin/users', {
         method: 'PATCH',
         headers: {
-  'Content-Type': 'application/json',
-  'Authorization': `Bearer ${session.access_token}`,
-},
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${session.access_token}`,
+        },
         body: JSON.stringify({
           userId,
           ...changes,
@@ -104,6 +108,61 @@ if (!session) {
       );
     } finally {
       setBusyId('');
+    }
+  }
+
+  async function createResetLink(userId: string) {
+    setResetBusyId(userId);
+    setResetLink('');
+    setResetLinkUserId('');
+    setError('');
+    setMessage('');
+
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+
+      if (!session) {
+        throw new Error('انتهت جلسة الدخول، سجل دخولك من جديد');
+      }
+
+      const response = await fetch(
+        '/api/admin/users/reset-password-link',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${session.access_token}`,
+          },
+          body: JSON.stringify({ userId }),
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || 'تعذر إنشاء رابط الاستعادة');
+      }
+
+      setResetLink(result.resetUrl);
+      setResetLinkUserId(userId);
+      setMessage('تم إنشاء رابط الاستعادة. أرسله للمستخدم عبر واتساب.');
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'حدث خطأ أثناء إنشاء الرابط'
+      );
+    } finally {
+      setResetBusyId('');
+    }
+  }
+
+  async function copyResetLink() {
+    try {
+      await navigator.clipboard.writeText(resetLink);
+      setMessage('تم نسخ الرابط. يمكنك إرساله للمستخدم عبر واتساب.');
+    } catch {
+      setMessage('تعذر النسخ تلقائياً. انسخ الرابط من الحقل يدوياً.');
     }
   }
 
@@ -199,6 +258,46 @@ if (!session) {
                         ? 'إيقاف الحساب'
                         : 'تفعيل الحساب'}
                     </button>
+
+                    <button
+                      type="button"
+                      disabled={resetBusyId === item.id}
+                      onClick={() => createResetLink(item.id)}
+                      className="rounded-lg bg-indigo-700 px-4 py-2 text-white disabled:opacity-50"
+                    >
+                      {resetBusyId === item.id
+                        ? 'جارٍ إنشاء الرابط...'
+                        : 'إنشاء رابط استعادة كلمة المرور'}
+                    </button>
+                  </div>
+                )}
+
+                {resetLinkUserId === item.id && resetLink && (
+                  <div className="space-y-2 rounded-lg bg-blue-50 p-3">
+                    <p className="font-bold text-sm">
+                      رابط الاستعادة الخاص بهذا المستخدم:
+                    </p>
+
+                    <input
+                      type="text"
+                      readOnly
+                      value={resetLink}
+                      dir="ltr"
+                      className="w-full rounded-lg border bg-white p-2 text-sm"
+                    />
+
+                    <button
+                      type="button"
+                      onClick={copyResetLink}
+                      className="rounded-lg bg-blue-700 px-4 py-2 text-white"
+                    >
+                      نسخ رابط الاستعادة
+                    </button>
+
+                    <p className="text-sm text-gray-600">
+                      الرابط صالح لمدة ساعة واحدة ولمرة واحدة فقط.
+                      أرسله فقط بعد التحقق من هوية المستخدم.
+                    </p>
                   </div>
                 )}
               </div>
