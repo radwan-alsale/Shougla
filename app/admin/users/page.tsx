@@ -218,59 +218,61 @@ export default function AdminUsersPage() {
                   الحالة: {item.is_active ? 'نشط' : 'موقوف'}
                 </p>
 
-                {item.id !== adminId && (
-                  <div className="flex flex-wrap gap-2 pt-2">
-                    <button
-                      type="button"
-                      disabled={busyId === item.id}
-                      onClick={() =>
-                        updateUser(item.id, {
-                          role:
-                            item.role === 'professional'
-                              ? 'customer'
-                              : 'professional',
-                        })
-                      }
-                      className="rounded-lg bg-blue-600 px-4 py-2 text-white disabled:opacity-50"
-                    >
-                      {busyId === item.id
-                        ? 'جارٍ التحديث...'
-                        : item.role === 'professional'
-                        ? 'تحويل إلى زبون'
-                        : 'تحويل إلى معلم'}
-                    </button>
+                <div className="flex flex-wrap gap-2 pt-2">
+                  {item.id !== adminId && (
+                    <>
+                      <button
+                        type="button"
+                        disabled={busyId === item.id}
+                        onClick={() =>
+                          updateUser(item.id, {
+                            role:
+                              item.role === 'professional'
+                                ? 'customer'
+                                : 'professional',
+                          })
+                        }
+                        className="rounded-lg bg-blue-600 px-4 py-2 text-white disabled:opacity-50"
+                      >
+                        {busyId === item.id
+                          ? 'جارٍ التحديث...'
+                          : item.role === 'professional'
+                          ? 'تحويل إلى زبون'
+                          : 'تحويل إلى معلم'}
+                      </button>
 
-                    <button
-                      type="button"
-                      disabled={busyId === item.id}
-                      onClick={() =>
-                        updateUser(item.id, {
-                          is_active: !item.is_active,
-                        })
-                      }
-                      className={`rounded-lg px-4 py-2 text-white disabled:opacity-50 ${
-                        item.is_active
-                          ? 'bg-red-600'
-                          : 'bg-green-600'
-                      }`}
-                    >
-                      {item.is_active
-                        ? 'إيقاف الحساب'
-                        : 'تفعيل الحساب'}
-                    </button>
+                      <button
+                        type="button"
+                        disabled={busyId === item.id}
+                        onClick={() =>
+                          updateUser(item.id, {
+                            is_active: !item.is_active,
+                          })
+                        }
+                        className={`rounded-lg px-4 py-2 text-white disabled:opacity-50 ${
+                          item.is_active
+                            ? 'bg-red-600'
+                            : 'bg-green-600'
+                        }`}
+                      >
+                        {item.is_active
+                          ? 'إيقاف الحساب'
+                          : 'تفعيل الحساب'}
+                      </button>
+                    </>
+                  )}
 
-                    <button
-                      type="button"
-                      disabled={resetBusyId === item.id}
-                      onClick={() => createResetLink(item.id)}
-                      className="rounded-lg bg-indigo-700 px-4 py-2 text-white disabled:opacity-50"
-                    >
-                      {resetBusyId === item.id
-                        ? 'جارٍ إنشاء الرابط...'
-                        : 'إنشاء رابط استعادة كلمة المرور'}
-                    </button>
-                  </div>
-                )}
+                  <button
+                    type="button"
+                    disabled={resetBusyId === item.id}
+                    onClick={() => createResetLink(item.id)}
+                    className="rounded-lg bg-indigo-700 px-4 py-2 text-white disabled:opacity-50"
+                  >
+                    {resetBusyId === item.id
+                      ? 'جارٍ إنشاء الرابط...'
+                      : 'إنشاء رابط استعادة كلمة المرور'}
+                  </button>
+                </div>
 
                 {resetLinkUserId === item.id && resetLink && (
                   <div className="space-y-2 rounded-lg bg-blue-50 p-3">
