@@ -1,6 +1,6 @@
 export const PLATFORM_PHONE_DISPLAY = '0945590355';
 export const PLATFORM_WHATSAPP_INTERNATIONAL = '+963945590355';
-export const PLATFORM_WHATSAPP_MESSAGE = 'مرحباً، أريد التواصل مع منصة شغلة';
+export const PLATFORM_WHATSAPP_MESSAGE = 'مرحباً، أريد التواصل مع منصة شغلات';
 
 export function toWhatsAppDigits(phone: string): string | null {
   const digits = phone.replace(/\D/g, '');

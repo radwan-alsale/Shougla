@@ -70,7 +70,7 @@ export function SiteHeader() {
             <Wrench className="h-5 w-5" />
           </div>
           <div className="flex flex-col leading-none">
-            <span className="text-xl font-bold text-primary-dark">شغلة</span>
+            <span className="text-xl font-bold text-primary-dark">شغلات</span>
             <span className="text-[10px] font-medium text-muted-foreground">كل شغلة إلها معلم</span>
           </div>
         </Link>

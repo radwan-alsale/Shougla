@@ -11,7 +11,7 @@ export default function ContactPage() {
       <SiteHeader />
       <main className="container-shoghla flex flex-1 items-center py-16 sm:py-24">
         <div className="mx-auto w-full max-w-2xl rounded-3xl border border-border/70 bg-white p-8 text-center shadow-xl shadow-primary-dark/5 sm:p-12">
-          <h1 className="text-3xl font-bold text-foreground">تواصل مع منصة شغلة</h1>
+          <h1 className="text-3xl font-bold text-foreground">تواصل مع منصة شغلات</h1>
           <p className="mx-auto mt-4 max-w-md leading-relaxed text-muted-foreground">
             لأي استفسار عن المنصة أو مشكلة في حسابك أو طلبك، راسلنا عبر واتساب وسنرد عليك في أقرب وقت.
           </p>

@@ -23,7 +23,7 @@ function LoginForm() {
 
   const nextPath = searchParams.get('next');
   const safeNext = nextPath && nextPath.startsWith('/') && !nextPath.startsWith('//') ? nextPath : null;
-  const recoveryMessage = `مرحباً، أريد استعادة كلمة المرور في منصة شغلة. رقم هاتفي المسجل: ${phone.trim() || 'لم أدخل الرقم بعد'}`;
+  const recoveryMessage = `مرحباً، أريد استعادة كلمة المرور في منصة شغلات. رقم هاتفي المسجل: ${phone.trim() || 'لم أدخل الرقم بعد'}`;
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setError(null);
@@ -68,7 +68,7 @@ if (profile?.is_active === false) {
           <LogIn className="h-7 w-7" />
         </div>
         <h1 className="text-2xl font-bold text-foreground">تسجيل الدخول</h1>
-        <p className="mt-2 text-sm text-muted-foreground">أهلاً بعودتك إلى شغلة</p>
+        <p className="mt-2 text-sm text-muted-foreground">أهلاً بعودتك إلى شغلات</p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-5">

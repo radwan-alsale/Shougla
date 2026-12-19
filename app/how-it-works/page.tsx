@@ -2,14 +2,14 @@ import type { Metadata } from 'next';
 import { ContentPage } from '@/components/site/content-page';
 import { PLATFORM_PHONE_DISPLAY } from '@/lib/platform';
 
-export const metadata: Metadata = { title: 'كيف تعمل شغلة' };
+export const metadata: Metadata = { title: 'كيف تعمل شغلات' };
 
 export default function HowItWorksPage() {
   return (
     <ContentPage
       eyebrow="كيف تعمل المنصة"
       title="من الطلب إلى الإنجاز في أربع خطوات"
-      intro="شغلة تربط الزبائن بالمعلمين المحترفين في سوريا. تصف الشغلة التي تحتاجها، فيقدّم لك المعلمون المناسبون عروضهم، وتختار الأنسب لك."
+      intro="شغلات  تربط الزبائن بالمعلمين المحترفين في سوريا. تصف الشغلة التي تحتاجها، فيقدّم لك المعلمون المناسبون عروضهم، وتختار الأنسب لك."
       sections={[
         {
           heading: 'صف الشغلة',

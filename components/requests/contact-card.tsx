@@ -42,7 +42,7 @@ export function ContactCard({ requestId, requestTitle }: { requestId: string; re
   const whatsappUrl = contact.contact_phone
     ? buildWhatsAppUrl(
         contact.contact_phone,
-        `مرحباً ${contact.contact_name ?? ''}، أتواصل معك بخصوص الشغلة: ${requestTitle} عبر منصة شغلة.`
+        `مرحباً ${contact.contact_name ?? ''}، أتواصل معك بخصوص الشغلة: ${requestTitle} عبر منصة شغلات.`
       )
     : null;
 

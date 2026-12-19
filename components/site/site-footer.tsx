@@ -34,7 +34,7 @@ export function SiteFooter() {
                 <Wrench className="h-5 w-5" />
               </div>
               <div className="flex flex-col leading-none">
-                <span className="text-xl font-bold">شغلة</span>
+                <span className="text-xl font-bold">شغلات</span>
                 <span className="text-[11px] text-white/70">
                   كل شغلة إلها معلم
                 </span>
@@ -75,7 +75,7 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-sm text-white/60 sm:flex-row">
-          <p>© {new Date().getFullYear()} شغلة. جميع الحقوق محفوظة.</p>
+          <p>© {new Date().getFullYear()} شغلات. جميع الحقوق محفوظة.</p>
           <p>صُنع في سوريا</p>
         </div>
       </div>

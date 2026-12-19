@@ -79,7 +79,7 @@ const advantages = [
   {
     icon: Clock,
     title: 'وفّر وقتك',
-    desc: 'بدل ما تدور على معلم، شغلة تجيب المعلمين إلك.',
+    desc: 'بدل ما تدور على معلم، شغلات تجيب المعلمين إلك.',
   },
   {
     icon: Users,
@@ -221,7 +221,7 @@ export default function Home() {
         <div className="container-shoghla">
           <div className="mb-10 text-center">
             <h2 className="text-3xl font-bold text-foreground">
-              كيف تعمل شغلة؟
+              كيف تعمل شغلات
             </h2>
             <p className="mt-2 text-muted-foreground">
               من طلب الخدمة حتى إنجازها في 4 خطوات
@@ -290,7 +290,7 @@ export default function Home() {
         <div className="container-shoghla">
           <div className="mb-10 text-center">
             <h2 className="text-3xl font-bold text-foreground">
-              لماذا شغلة؟
+              لماذا شغلات
             </h2>
             <p className="mt-2 text-muted-foreground">
               كل ما تحتاجه لإنجاز شغلتك في مكان واحد
